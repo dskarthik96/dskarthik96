@@ -1,0 +1,31 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Verify changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          
+          readme = Path("README.md").read_text(encoding="utf-8")
+          assert re.search(r"^#\s+\S", readme, re.MULTILINE), "README needs a top-level heading"
+          links = re.findall(r"\]\(([^)]+)\)", readme)
+          assert links, "README needs at least one project link"
+          for link in links:
+              assert link.startswith("https://"), f"Expected an HTTPS link: {link}"
+          PY
