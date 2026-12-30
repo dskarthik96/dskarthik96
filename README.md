@@ -1,9 +1,12 @@
 # Hi, I’m Karthik
 
-I like trying out ideas I can use in my own life. Lately that’s meant building AI agents, experimenting with how workloads share a Kubernetes cluster, and writing about what I learn along the way.
+I build things around questions I run into in everyday life and at work. How do you get a group chat to settle on a time? What would change your mind about a technical decision? How can teams share a Kubernetes cluster without getting in each other’s way?
 
-I’m curious about when a group of AI agents makes a better decision, and what happens when one of them gets it wrong. That led me to build [Agent Council](https://github.com/dskarthik96/agent-council). You can try it offline without an API key.
+## Things you can try
 
-I’m also interested in making personal finance easier to keep up with. Wealth Growth started with a simple question: could I turn my statements into a review I’d actually keep up with? I use fictional data to test how the review handles missing information.
+- **Plan Together** turns three suggested times into a shareable poll. Friends can vote without an account, and the organizer can see the trade-offs and confirm a time. [Live demo](https://plan-together.onrender.com/) · [Source](https://github.com/dskarthik96/plan-together)
+- **Agent Council** gives me a way to ask what I’m missing before committing to a decision. It brings together independent specialist perspectives, can challenge the recommendation, and lets you save your own choice and revisit it when the evidence changes. Try the offline demo or connect it to an MCP client. [Source and quick start](https://github.com/dskarthik96/agent-council)
 
-Outside of coding, I’m learning Japanese and enjoy hiking, photography, and getting out on the snow.
+I’m also experimenting with how workloads borrow spare Kubernetes capacity and how to make personal finance reviews easier to keep up with. Outside of coding, I’m learning Japanese and enjoy hiking, photography, and snow sports.
+
+[Portfolio and writing](https://dskarthik96.github.io/)
