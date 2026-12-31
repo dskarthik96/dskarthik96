@@ -1,12 +1,16 @@
-# Hi, I’m Karthik
+# Hi, I’m Karthik Nath
 
-I build things around questions I run into in everyday life and at work. How do you get a group chat to settle on a time? What would change your mind about a technical decision? How can teams share a Kubernetes cluster without getting in each other’s way?
+I build tools for making decisions, from choosing a dinner date with friends to weighing the risks of a shared GPU cluster.
 
-## Things you can try
+[Portfolio and writing](https://dskarthik96.github.io/karthiknath-site/)
 
-- **Plan Together** turns three suggested times into a shareable poll. Friends can vote without an account, and the organizer can see the trade-offs and confirm a time. [Live demo](https://plan-together.onrender.com/) · [Source](https://github.com/dskarthik96/plan-together)
-- **Agent Council** gives me a way to ask what I’m missing before committing to a decision. It brings together independent specialist perspectives, can challenge the recommendation, and lets you save your own choice and revisit it when the evidence changes. Try the offline demo or connect it to an MCP client. [Source and quick start](https://github.com/dskarthik96/agent-council)
+## Projects you can try
+
+- [Agent Council](https://github.com/dskarthik96/agent-council#quick-start) compares independent recommendations on a decision. Run the Python demo offline or connect an MCP client.
+- [Plan Together](https://github.com/dskarthik96/plan-together#screenshots) lets friends vote on three possible times without signing up. [Try a poll](https://plan-together.onrender.com/) with sample data. The demo may take a minute to wake up and can lose polls after a restart.
+
+## Archived work
+
+[PM_skills](https://github.com/dskarthik96/PM_skills) collects product and engineering workflows for coding agents. Its README links to Matt Pocock’s upstream skills and installation instructions.
 
 I’m also experimenting with how workloads borrow spare Kubernetes capacity and how to make personal finance reviews easier to keep up with. Outside of coding, I’m learning Japanese and enjoy hiking, photography, and snow sports.
-
-[Portfolio and writing](https://dskarthik96.github.io/)
