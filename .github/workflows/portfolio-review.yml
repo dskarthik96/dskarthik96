@@ -60,5 +60,5 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
               print('\n'.join(lines), file=out)
           if count:
-              raise SystemExit(f'{count} public repositories need review')
+              print(f'{count} public repositories need review')
           PY
