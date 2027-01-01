@@ -7,6 +7,8 @@ on:
     branches: [main]
 permissions:
   contents: read
+  issues: write
+concurrency: portfolio-review
 jobs:
   review:
     runs-on: ubuntu-latest
@@ -30,6 +32,7 @@ jobs:
           pins = {p['nameWithOwner'] for p in api('graphql', '-f', 'query='+query, '-f', 'login='+owner)['data']['user']['pinnedItems']['nodes']}
           profile_date = api(f'repos/{owner}/{owner}/commits?path=README.md&per_page=1')[0]['commit']['committer']['date']
           lines = ['## Public portfolio review', '', '| Repository | Last push (UTC) | Topics | Review |', '|---|---|---|---|']
+          reviews = {}
           count = 0
           for r in sorted(repos, key=lambda x: x['pushed_at'] or '', reverse=True):
               name, full = r['name'], r['full_name']
@@ -54,6 +57,7 @@ jobs:
                       if (r['pushed_at'] or '') > profile_date:
                           notes.append('Check project summary after recent push')
                   if notes:
+                      reviews[r['id']] = (r, notes)
                       count += 1
                       print(f"::warning::{full} - {', '.join(notes)}")
               lines.append(f"| [{name}]({r['html_url']}) | {(r['pushed_at'] or '')[:10]} | {', '.join(r['topics']) or '—'} | {', '.join(notes) or 'OK'} |")
@@ -61,4 +65,58 @@ jobs:
               print('\n'.join(lines), file=out)
           if count:
               print(f'{count} public repositories need review')
+          def write(method, path, **fields):
+              subprocess.run(['gh', 'api', '--silent', '-X', method, path, '--input', '-'],
+                             input=json.dumps(fields).encode(), check=True)
+
+          def sync(target, reviews):
+              root = f'repos/{target}'
+              def collect(endpoint):
+                  pages = api(f'{root}/{endpoint}', '--paginate', '--slurp')
+                  return [item for page in pages for item in page]
+
+              existing = {}
+              for issue in collect('issues?state=all&sort=created&direction=desc&per_page=100'):
+                  if 'pull_request' in issue or issue['user']['login'] != 'github-actions[bot]':
+                      continue
+                  marker = re.match(r'<!-- portfolio-review:(\d+) -->', issue['body'] or '')
+                  if marker:
+                      existing.setdefault(int(marker[1]), issue)
+
+              labels = {'automation': '1d76db', 'portfolio-review': '5319e7'}
+              if reviews:
+                  known = {item['name'].lower() for item in collect('labels?per_page=100')}
+                  for label, color in labels.items():
+                      if label not in known:
+                          write('POST', root+'/labels', name=label, color=color)
+
+              end = '<!-- end portfolio review -->'
+              for rid, (repo, notes) in reviews.items():
+                  title = 'Portfolio review for '+repo['name']
+                  body = '\n'.join([
+                      f'<!-- portfolio-review:{rid} -->',
+                      f"Review [{repo['full_name']}]({repo['html_url']})",
+                      '',
+                      *['- [ ] '+note for note in notes],
+                      '',
+                      'Checked every six hours. This issue closes when the findings clear. '
+                      'Close it manually to dismiss the same findings. Add notes in comments.',
+                      end])
+                  issue = existing.get(rid)
+                  if not issue:
+                      write('POST', root+'/issues', title=title, body=body, labels=list(labels))
+                      continue
+                  previous, delimiter, extra = issue['body'].partition(end)
+                  if not delimiter:
+                      continue
+                  if previous+end != body or (issue['state'] == 'closed' and '<!-- portfolio-cleared -->' in extra):
+                      write('PATCH', root+'/issues/'+str(issue['number']), title=title,
+                            body=body+extra.replace('\n<!-- portfolio-cleared -->',''), state='open')
+
+              for rid, issue in existing.items():
+                  if rid not in reviews and issue['state'] == 'open':
+                      write('PATCH', root+'/issues/'+str(issue['number']), state='closed',
+                            state_reason='completed', body=issue['body']+'\n<!-- portfolio-cleared -->')
+
+          sync(os.environ['GITHUB_REPOSITORY'], reviews)
           PY
