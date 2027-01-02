@@ -1,8 +1,8 @@
 # Hi, I’m Karthik Nath
 
-I’m learning Japanese, and I love hiking, photography, and snow sports. Give me a free weekend and I’ll happily spend part of it looking for a trail to explore with my camera.
+I’m learning Japanese, and I love hiking, photography, and snow sports. Give me a free weekend and I’ll happily spend part of it looking for a trail to explore with my camera. I work in Tokyo as a Technical Program Manager, AI Platforms for Toyota and I love what I do!
 
-I also write software for fun. Most of what I’m working on here starts with something I wish were a little easier in everyday life.
+I also build tools for fun with the help of AI. Most of what I’m working on here starts with something I wish were a little easier in everyday life.
 
 ## How a hobby turns into a project
 
