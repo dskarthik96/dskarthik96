@@ -9,6 +9,7 @@ I build tools for making decisions, from finding a time when friends can meet to
 - [Agent Council](https://github.com/dskarthik96/agent-council#quick-start) compares independent recommendations on a decision. Run the Python demo offline or connect an MCP client.
 - [Plan Together](https://github.com/dskarthik96/plan-together#screenshots) lets friends vote on three possible times without signing up. [Try a poll](https://plan-together.onrender.com/) with sample data. The demo may take a minute to wake up and can lose polls after a restart.
 - [Wealth Growth Agent CLI](https://github.com/dskarthik96/wealth-growth-agent-cli) reviews cash flow in yen and estimates travel costs in other currencies. Run `npx wealth-growth-agent demo` with Node.js and Python to try it with fictional statements.
+- [Agent Skills](https://github.com/dskarthik96/agent-skills) collects reusable workflows for coding agents. [Browse the catalog](https://github.com/dskarthik96/agent-skills/blob/main/docs/catalog.md) to review project activity or track GitHub portfolio updates.
 
 ## Archived work
 
